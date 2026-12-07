@@ -1,5 +1,5 @@
 
-name: Build IPO GMP Android APK
+name: ipo gmp
 
 on:
   workflow_dispatch:
