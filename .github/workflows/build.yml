@@ -11,8 +11,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout
+    steps: yaml syntax
+      - name: Checkout 
         uses: actions/checkout@v4
 
       - name: Setup Java
