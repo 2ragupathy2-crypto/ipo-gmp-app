@@ -1,6 +1,7 @@
-name: Build IPO GMP Android APK
 
-'on':
+name: IPO GMP Android APK
+
+on:
   workflow_dispatch:
 
 permissions:
@@ -23,29 +24,21 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK packages
-        run: |
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Setup Gradle 8.9
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Check project ZIP
+      - name: Extract project
         run: |
-          test -f ipo-gmp-android-project-ready.zip
-          unzip -t ipo-gmp-android-project-ready.zip
-
-      - name: Extract Android project
-        run: |
-          mkdir -p extracted
           unzip -q ipo-gmp-android-project-ready.zip -d extracted
           test -f extracted/ipo-gmp-apk/settings.gradle
 
-      - name: Build Android APK
-        run: |
-          gradle -p extracted/ipo-gmp-apk assembleDebug
+      - name: Build APK
+        run: gradle -p extracted/ipo-gmp-apk assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
