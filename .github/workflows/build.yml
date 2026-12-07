@@ -1,4 +1,3 @@
-
 name: IPO GMP Android APK
 
 on:
@@ -34,6 +33,7 @@ jobs:
 
       - name: Extract project
         run: |
+          rm -rf extracted
           unzip -q ipo-gmp-android-project-ready.zip -d extracted
           test -f extracted/ipo-gmp-apk/settings.gradle
 
